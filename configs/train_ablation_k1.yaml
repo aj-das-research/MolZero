@@ -1,0 +1,10 @@
+# Ablation: K=1 (docking only, with validity gate).
+defaults:
+  - base
+
+run_name: "ablation_k1_docking_only"
+
+oracles:
+  enabled:
+    - validity
+    - docking

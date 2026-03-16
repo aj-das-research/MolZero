@@ -1,0 +1,8 @@
+# Ablation: fixed task distribution (no self-play curriculum).
+defaults:
+  - base
+
+run_name: "ablation_no_selfplay"
+
+training:
+  fixed_task_distribution: true

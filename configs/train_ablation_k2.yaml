@@ -1,0 +1,11 @@
+# Ablation: K=2 (validity + docking + qed).
+defaults:
+  - base
+
+run_name: "ablation_k2"
+
+oracles:
+  enabled:
+    - validity
+    - docking
+    - qed

@@ -1,0 +1,8 @@
+# Ablation: disable Pareto-Relative Task Reward.
+defaults:
+  - base
+
+run_name: "ablation_no_prtr"
+
+prtr:
+  enabled: false

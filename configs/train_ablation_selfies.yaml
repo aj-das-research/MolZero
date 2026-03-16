@@ -1,0 +1,7 @@
+# Ablation: SELFIES molecular representation.
+defaults:
+  - base
+
+run_name: "ablation_selfies"
+
+representation: "selfies"

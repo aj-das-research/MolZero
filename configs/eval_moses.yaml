@@ -1,0 +1,6 @@
+# Evaluation: MOSES benchmark (distribution-learning metrics).
+evaluation:
+  benchmark: "moses"
+  n_molecules: 10000
+  checkpoint: null
+  output_dir: "results/moses"

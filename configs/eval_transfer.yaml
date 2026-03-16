@@ -1,0 +1,6 @@
+# Evaluation: zero-shot transfer to unseen protein targets.
+evaluation:
+  benchmark: "transfer"
+  budget: 1000
+  checkpoint: null
+  output_dir: "results/transfer"

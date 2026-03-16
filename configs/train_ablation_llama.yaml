@@ -1,0 +1,8 @@
+# Ablation: Llama 3.1 8B backbone.
+defaults:
+  - base
+
+run_name: "ablation_llama_8b"
+
+model:
+  name: "meta-llama/Llama-3.1-8B"

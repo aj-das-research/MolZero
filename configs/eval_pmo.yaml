@@ -1,0 +1,7 @@
+# Evaluation: Practical Molecular Optimization (PMO) benchmark.
+evaluation:
+  benchmark: "pmo"
+  budget: 10000
+  tasks: "all"
+  checkpoint: null
+  output_dir: "results/pmo"

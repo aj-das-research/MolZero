@@ -1,0 +1,12 @@
+# Ablation: K=3 (validity + docking + qed + sa_score).
+defaults:
+  - base
+
+run_name: "ablation_k3"
+
+oracles:
+  enabled:
+    - validity
+    - docking
+    - qed
+    - sa_score

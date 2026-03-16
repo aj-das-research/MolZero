@@ -1,0 +1,8 @@
+# Ablation: smaller Qwen 3B backbone.
+defaults:
+  - base
+
+run_name: "ablation_qwen_3b"
+
+model:
+  name: "Qwen/Qwen2.5-3B"

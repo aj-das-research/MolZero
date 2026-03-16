@@ -1,0 +1,9 @@
+# Ablation: scalarized reward instead of Pareto dominance.
+defaults:
+  - base
+
+run_name: "ablation_scalar_reward"
+
+pareto:
+  use_scalarization: true
+  scalarization_weights: [0.3, 0.2, 0.2, 0.15, 0.15]

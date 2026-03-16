@@ -1,0 +1,8 @@
+# Ablation: larger Qwen 14B backbone.
+defaults:
+  - base
+
+run_name: "ablation_qwen_14b"
+
+model:
+  name: "Qwen/Qwen2.5-14B"

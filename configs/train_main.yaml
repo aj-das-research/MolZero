@@ -1,0 +1,5 @@
+# Main training run: full MolZero with K=5 oracles.
+defaults:
+  - base
+
+run_name: "molzero_main_qwen7b_k5"

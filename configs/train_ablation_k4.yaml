@@ -1,0 +1,13 @@
+# Ablation: K=4 (validity + docking + qed + sa_score + admet_herg).
+defaults:
+  - base
+
+run_name: "ablation_k4"
+
+oracles:
+  enabled:
+    - validity
+    - docking
+    - qed
+    - sa_score
+    - admet_herg

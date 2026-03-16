@@ -1,0 +1,5 @@
+# Evaluation: GuacaMol benchmark suite.
+evaluation:
+  benchmark: "guacamol"
+  checkpoint: null
+  output_dir: "results/guacamol"

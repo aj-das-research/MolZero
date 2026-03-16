@@ -1,0 +1,85 @@
+# ============================================================================
+# MolZero -- Base Configuration
+# ============================================================================
+# Shared defaults for all training and evaluation runs.  Experiment-specific
+# YAML files should list ``defaults: [base]`` so that these values are
+# inherited and only the experiment-specific deltas need to be specified.
+# ============================================================================
+
+# --- Language model backbone ---
+model:
+  name: "Qwen/Qwen2.5-7B"
+  dtype: bfloat16
+  max_length: 4096
+
+# --- Oracle ensemble (K objectives) ---
+oracles:
+  enabled:
+    - validity
+    - qed
+    - sa_score
+    - docking
+    - admet_herg
+  docking:
+    exhaustiveness: 8
+    timeout: 120
+  admet:
+    models:
+      - herg
+
+# --- Self-play training hyper-parameters ---
+training:
+  T: 200                   # total self-play iterations
+  B: 32                    # batch size (tasks per iteration)
+  G: 8                     # group size (candidate molecules per task)
+  lr: 1.0e-6               # learning rate
+  clip_eps: 0.2            # PPO clipping epsilon
+  kl_coeff: 0.01           # KL penalty coefficient
+  warmup_steps: 10         # LR warmup steps
+  eval_every: 10           # evaluate every N iterations
+  save_every: 10           # save checkpoint every N iterations
+  save_cot_every: 50       # save chain-of-thought traces every N iterations
+  proposer_history_k: 8    # recent task history for proposer prompt
+  fixed_task_distribution: false
+
+# --- Pareto front settings ---
+pareto:
+  reference_point: [0, 0, 0, 0, 0]
+  use_scalarization: false
+  scalarization_weights: null
+
+# --- Pareto-Relative Task Reward ---
+prtr:
+  enabled: true
+
+# --- Molecular representation ---
+representation: smiles
+
+# --- Data paths and target definitions ---
+data:
+  pockets_dir: "data/pockets"
+  train_targets:
+    - DRD2
+    - HTR1A
+    - HTR2A
+    - OPRK1
+    - ACM1
+    - ACM4
+    - ADRB1
+    - ADRB2
+  test_targets:
+    - DRD3
+    - DRD4
+    - HTR1B
+    - OPRD1
+
+# --- Logging ---
+logging:
+  wandb_project: molzero
+  log_dir: logs
+  level: INFO
+
+# --- Compute ---
+compute:
+  num_gpus: 8
+  seed: 42
